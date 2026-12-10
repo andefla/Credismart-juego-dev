@@ -1,0 +1,238 @@
+:root {
+  color-scheme: dark;
+  --surface: #1d1c20;
+  --line: #fff2;
+  --ink: #fbf7f4;
+  --muted: #ccc1c2;
+  --accent: #ec3656;
+  background: #151417;
+}
+
+[hidden] { display: none !important; }
+body { background: #151417; color: var(--ink); }
+button:focus-visible, canvas:focus-visible {
+  outline: 2px solid #ff9ca9;
+  outline-offset: 3px;
+}
+button { transition: background-color .16s, border-color .16s, color .16s; }
+header {
+  max-width: 1440px;
+  margin: auto;
+  padding: 16px 24px 8px;
+}
+header h1 { font-size: clamp(17px, 2.5vw, 27px); letter-spacing: -.035em; }
+.host-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  justify-content: flex-end;
+}
+#progress { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+#presentation, #welcome-presentation, #reset {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: .82rem;
+}
+#welcome-presentation {
+  box-shadow: none;
+  padding: 7px 13px;
+  background: #fffdf2de;
+  color: #35383c;
+  border-color: #35383c46;
+}
+#presentation[aria-pressed="true"], #welcome-presentation[aria-pressed="true"] {
+  border-color: #dd4e68;
+}
+#finish { background: #b81a39; font-size: .83rem; }
+#finish:hover, .player-overlay button:hover { background: #a31332; }
+main { max-width: 1440px; padding: 0 24px; }
+.destinations { margin: 8px 0 10px; gap: 7px; }
+.destinations button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .55em;
+  min-height: 42px;
+  padding: 8px 11px;
+  background: #222126;
+  border: 1px solid #fff1;
+  color: var(--ink);
+  white-space: nowrap;
+  font-size: clamp(.75rem, 1.25vw, .94rem);
+}
+.destinations button:hover { background: #322329; border-color: #ed68837a; }
+.destinations button.visited { border-color: #df647c70; }
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.55em;
+  height: 1.55em;
+  border-radius: 4px;
+  background: #fff1;
+  color: #f5d6dc;
+  font: inherit;
+  font-size: .82em;
+}
+.visited kbd { background: #832a42; color: white; }
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  margin-inline: auto;
+  border-radius: 14px;
+  overflow: clip;
+  background: #252228;
+  box-shadow: 0 12px 34px #0005;
+  transform-origin: center 58%;
+}
+.stage canvas { aspect-ratio: 1672 / 941; }
+.stage canvas:focus-visible { outline-offset: -4px; }
+#city-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: .7em;
+  text-align: center;
+  background: var(--surface);
+}
+.stage.converge::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 58%, #fff3db36, transparent 42%);
+  pointer-events: none;
+}
+footer { min-height: 48px; padding: 6px 0; }
+footer small { color: var(--muted); }
+#pad button { background: #922540; }
+@media (pointer: fine) { #pad { display: none; } }
+
+@media (min-width: 800px) {
+  .presentation header, .presentation main {
+    width: min(100%, calc(178dvh + 48px));
+    max-width: none;
+  }
+  .presentation .stage {
+    width: min(100%, calc((100dvh - 185px) * 1.777));
+  }
+  .presentation .destinations { margin-inline: auto; max-width: 1100px; }
+  .presentation footer { min-height: 40px; padding: 4px; }
+}
+@media (max-width: 680px) {
+  header, main { padding-inline: 12px; }
+  header { align-items: flex-start; }
+  #progress { width: 100%; text-align: right; }
+  .destinations button { flex: 1 1 auto; }
+}
+
+#modal[open] { animation: none; }
+#modal .roomhead {
+  padding: clamp(14px, 2.75vh, 32px) clamp(18px, 5vw, 96px) 8px;
+}
+#modal .roomhead small { color: #f2bac6; letter-spacing: .16em; }
+#modal .roomhead h2 {
+  margin: .14em 0;
+  font-size: clamp(25px, 3.25vw, 55px);
+  line-height: 1.05;
+}
+#mt:focus { outline: none; }
+#modal .roomhead p { margin: .4em 0 .15em; color: #f7e9e8; }
+#modal .roomcontent {
+  padding: 10px clamp(18px, 5vw, 96px);
+  display: block;
+}
+#modal .roomfoot { padding: 8px clamp(18px, 5vw, 96px) 12px; }
+#modal::after {
+  background: linear-gradient(180deg, #100d10ed, #130e14a8 54%, #110d12e8);
+}
+#modal[data-zone="2"]::after {
+  background: linear-gradient(180deg, #170c12ec, #190a109e 58%, #140910eb);
+}
+#modal[data-zone="3"]::after {
+  background: linear-gradient(90deg, #100c13ef 5%, #170f17b5 52%, #1b111c50);
+}
+#modal[data-zone="4"]::after {
+  background: linear-gradient(115deg, #100c12ee 8%, #37211898 76%, #100c12bd);
+}
+#modal[data-zone="2"] .stats, #modal[data-zone="3"] .tile, #modal[data-zone="4"] .tile {
+  max-width: 980px;
+  margin-top: clamp(8px, 8vh, 80px);
+}
+#modal[data-zone="3"] .tile strong {
+  font-size: clamp(28px, 4vw, 62px);
+  letter-spacing: -.045em;
+}
+.tile {
+  background: #211e25ed;
+  border: 1px solid #fff2;
+  border-radius: 11px;
+}
+#modal .brandgrid { max-width: 1440px; }
+#modal .brandcard {
+  border: 1px solid #fff2;
+  border-radius: 10px;
+  background: #211e25ed;
+}
+#modal .brandcard:hover { outline: 0; border-color: #ff93a7; }
+.audience-tabs button { min-height: 44px; }
+.profilegrid .tile { padding: clamp(13px, 2vw, 22px); }
+.stats strong { color: #ffa8b8; font-variant-numeric: tabular-nums; }
+.track div { background: #ef7d97; }
+.brandbar { margin-bottom: 8px; }
+.player {
+  position: relative;
+  width: min(100%, calc(100cqh * 16 / 9));
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(ellipse at 48% 35%, #35232d, #100e12 76%);
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #fff2;
+  box-shadow: 0 16px 36px #0005;
+}
+#modal .roomcontent:has(.player-frame) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  gap: 8px;
+}
+#modal[data-zone="1"] .roomcontent:has(.player-frame) { grid-template-rows: auto minmax(0, 1fr); }
+#modal .roomcontent:has(.player-frame) > p { margin: 0; }
+.player-frame {
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+#modal .player video {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  background: transparent;
+  object-fit: contain;
+  border-radius: 0;
+}
+.player-overlay {
+  display: grid;
+  position: absolute;
+  inset: 0 0 42px;
+  place-content: center;
+  justify-items: center;
+  gap: .5em;
+  text-align: center;
+  background: #160b1448;
+  pointer-events: none;
+}
+.player-overlay p { margin: 0; text-shadow: 0 1px 6px black; }
+.player-overlay button { pointer-events: auto; background: #bf1939; }
+@media (prefers-reduced-motion: reduce) {
+  button, #welcome-presentation { transition: none; }
+  .track div { animation: none; }
+}
+
+/* Restore visibility immediately so the replay can return keyboard focus. */
+#welcome:not(.leaving) { transition-property: opacity; }
