@@ -19,6 +19,7 @@ export async function mountMobile() {
   const destinations = [];
   let scale, offsetX, offsetY, gesture, dragged;
   let activeRoom = null;
+  let view = 'map';
   let mapLoaded = false;
   let mapLoading = false;
   let effect;
@@ -247,23 +248,45 @@ export async function mountMobile() {
     placeAvatar(position.x,position.y);
   });
 
-  function start(direct) {
+  function pauseWalking() {
+    walkingAnimation?.cancel();
+    stride?.cancel();
+  }
+
+  function showView(next) {
+    view = next;
+    const showMap = view === 'map';
+    get('mobile-view-title').textContent = showMap ? 'Ciudad' : 'Espacios';
+    get('map-area').hidden = !showMap;
+    get('directory').hidden = showMap;
+    get('view-map').setAttribute('aria-pressed', showMap);
+    get('view-spaces').setAttribute('aria-pressed', !showMap);
+    if (showMap) {
+      if (scale === undefined) fit();
+      else draw();
+      loadMap();
+    } else {
+      pauseWalking();
+    }
+  }
+
+  function start(next) {
     get('welcome').hidden = true;
     get('city').hidden = false;
-    fit();
-    loadMap();
-    if (direct) get('directory').focus();
-    else get('map').focus({preventScroll:true});
+    showView(next);
+    window.scrollTo(0,0);
+    (next === 'map' ? map : get('directory')).focus({preventScroll:true});
   }
-  get('explore').addEventListener('click',() => start(false));
-  get('browse').addEventListener('click',() => start(true));
+  get('explore').addEventListener('click', () => start('map'));
+  get('browse').addEventListener('click', () => start('spaces'));
+  get('view-map').addEventListener('click', () => showView('map'));
+  get('view-spaces').addEventListener('click', () => showView('spaces'));
 
   function openRoom(index,trigger,fromHistory = false) {
     if (get('city').hidden) return;
     if (!fromHistory) history.pushState({mobileRoom:index}, '');
     activeRoom = index;
-    walkingAnimation?.cancel();
-    stride?.cancel();
+    pauseWalking();
     effect?.cancel();
     lastTrigger = trigger;
     lastScroll = window.scrollY;
@@ -271,6 +294,7 @@ export async function mountMobile() {
     const room = get('room');
     room.dataset.zone = index;
     room.style.setProperty('--image',`url(room${index}.jpg)`);
+    get('back').textContent = view === 'map' ? '← Volver al mapa' : '← Volver a espacios';
     get('room-label').textContent = index === 4 ? 'ESPACIO ESPECIAL' : 'UN MUNDO DE CONVERGENCIA';
     get('room-title').textContent = nodes[index].t;
     get('room-description').textContent = nodes[index].d;
@@ -297,11 +321,12 @@ export async function mountMobile() {
   window.addEventListener('popstate', (event) => {
     const next = event.state?.mobileRoom;
     if (activeRoom !== null) backToCity();
-    if (Number.isInteger(next) && nodes[next]) openRoom(next,destinations[next],true);
+    if (Number.isInteger(next) && nodes[next]) openRoom(next,view === 'map' ? markers[next] : destinations[next],true);
   });
   history.replaceState(null, '');
 
   get('finish').addEventListener('click',() => {
+    pauseWalking();
     get('city').hidden = true;
     get('farewell').hidden = false;
     window.scrollTo(0,0);
@@ -313,14 +338,11 @@ export async function mountMobile() {
     refreshProgress();
     if (walking) get('walk').click();
     position = {x:830,y:820};
+    scale = undefined;
     placeAvatar(position.x,position.y);
     window.scrollTo(0,0);
     get('farewell').hidden = true;
     get('welcome').hidden = false;
     get('explore').focus();
-  });
-  get('return-map').addEventListener('click', () => {
-    map.scrollIntoView({block:'start'});
-    map.focus({preventScroll:true});
   });
 }

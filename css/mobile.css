@@ -475,11 +475,6 @@ header h1 {
 }
 
 @media(min-width:700px) and (orientation:landscape) {
-  .city-layout {
-    display: grid;
-    grid-template-columns: minmax(0,3fr) minmax(240px,2fr);
-    gap: 16px;
-  }
   .directory {
     margin-top: 0;
   }
@@ -505,22 +500,38 @@ header h1 {
   top: env(safe-area-inset-top);
 }
 
-.directory-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
+.view-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 12px;
+  background: #1e1a1f;
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 
-.directory-head h2 {
-  margin: 0;
-}
-
-.directory-head button {
-  min-height: 44px;
-  padding: 6px 10px;
+.view-switch button {
   background: transparent;
+  border-color: transparent;
+  min-height: 44px;
+}
+
+.view-switch button[aria-pressed="true"] {
+  background: #3c2631;
+  border-color: #ef9ca83d;
+  color: #ffe0e8;
+  font-weight: 700;
+}
+
+.directory-intro {
+  color: var(--muted);
+  margin: 14px 2px 12px;
+  font-size: .9rem;
+}
+
+#finish {
+  margin-top: 14px;
 }
 
 @media(min-width:700px) and (orientation:landscape) {

@@ -47,9 +47,12 @@
   <button id="explore" class="primary">Explorar la ciudad <span aria-hidden="true">→</span></button><button id="browse" class="secondary">Ver espacios</button></div>
 </section>
 <main id="city" hidden>
-  <header><div><p class="eyebrow">PRISA MEDIA × CREDISMART</p><h1>Ciudad</h1></div><p id="progress" class="progress" role="status">0 de 4 visitados</p></header>
-  <div class="city-layout">
-  <section class="map-area" aria-label="Mapa de la ciudad">
+  <header><div><p class="eyebrow">PRISA MEDIA × CREDISMART</p><h1 id="mobile-view-title">Ciudad</h1></div><p id="progress" class="progress" role="status">0 de 4 visitados</p></header>
+  <nav class="view-switch" aria-label="Vista de la experiencia">
+    <button id="view-map" type="button" aria-pressed="true" aria-controls="map-area">Mapa</button>
+    <button id="view-spaces" type="button" aria-pressed="false" aria-controls="directory">Espacios</button>
+  </nav>
+  <section id="map-area" aria-label="Mapa de la ciudad">
     <div id="map" tabindex="-1">
       <div id="world"><img id="map-art" alt="" draggable="false"><div id="avatar" hidden></div></div>
       <div id="map-status" role="status" hidden></div>
@@ -59,11 +62,11 @@
     </div>
     <div class="map-actions"><p>Arrastra, pellizca o toca un edificio.</p><button id="walk" aria-pressed="false">Caminar</button></div>
   </section>
-  <section class="directory" id="directory" tabindex="-1" aria-label="Espacios">
-    <div class="directory-head"><h2>Espacios</h2><button id="return-map">Ver mapa ↑</button></div><div id="destinations"></div>
-    <button id="finish" class="primary" hidden>Ver despedida</button>
+  <section class="directory" id="directory" tabindex="-1" aria-label="Espacios" hidden>
+    <p class="directory-intro">Elige un espacio para entrar directamente.</p>
+    <div id="destinations"></div>
   </section>
-  </div>
+  <button id="finish" class="primary" hidden>Ver despedida</button>
 </main>
 <section id="room" hidden aria-labelledby="room-title">
   <nav class="room-nav"><button id="back">← Volver al mapa</button><p id="room-progress"></p></nav>

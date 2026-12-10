@@ -8,7 +8,7 @@ La rama publicada `premium-v050` contiene la experiencia móvil 0.6.0 y el modo 
 
 ## Explorar desde el celular
 
-Elige **Explorar la ciudad** o **Ver espacios**. Arrastra y pellizca para navegar en el mapa, o usa sus botones de zoom. Las cinco salas se abren desde los edificios y desde la lista. **Caminar** activa el personaje de forma opcional.
+Elige **Explorar la ciudad** o **Ver espacios**. Arrastra y pellizca para navegar en el mapa, o usa sus botones de zoom. Alterna entre **Mapa** y **Espacios** para abrir las cinco salas desde la vista que prefieras. **Caminar** permite mover el personaje al tocar el suelo. Tocar un edificio o una sala abre su contenido directamente.
 
 ## Presentar desde el computador
 
