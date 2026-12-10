@@ -1,12 +1,16 @@
-# Un mundo de convergencia · Premium 0.5.0
+# Un mundo de convergencia · Premium 0.6.0
 
-La rama `premium-v050` contiene la versión experimental para reuniones comerciales de PRISA Media y CrediSmart. Parte de `7ae28b789d9690f55fa96dfb5dcb2f2647899dba`. El original se publica desde su propio repositorio. La versión experimental está preparada para publicarse desde esta rama en un repositorio de GitHub Pages separado.
+La rama publicada `premium-v050` contiene la experiencia móvil 0.6.0 y el modo presentación de escritorio heredado de la 0.5.0. El commit de restauración de la 0.5.0 es `d1380d107d179f6adbdf1369c32f18d4939c375a`.
 
 - [Versión original](https://andefla.github.io/Credismart-juego/)
-- [Versión experimental](https://andefla.github.io/Credismart-juego-premium/)
-- [Comparativa, grabación y ficha de entrega](https://andefla.github.io/Credismart-juego-premium/evidencia/)
+- [Versión experimental](https://andefla.github.io/Credismart-juego-dev/)
+- [Comparativa, grabación y ficha de entrega](https://andefla.github.io/Credismart-juego-dev/evidencia/)
 
-## Presentar
+## Explorar desde el celular
+
+Elige **Explorar la ciudad** o **Ver espacios**. Arrastra y pellizca para navegar en el mapa, o usa sus botones de zoom. Las cinco salas se abren desde los edificios y desde la lista. **Caminar** activa el personaje de forma opcional.
+
+## Presentar desde el computador
 
 1. Abre la versión experimental en una pestaña de escritorio. Activa **Modo presentación** y luego **Iniciar experiencia**.
 2. Usa `1` a `5` desde la ciudad o selecciona los edificios en el mapa o en la barra. Las flechas siguen moviendo al personaje libremente. Vuelve con el botón de la sala o con `Esc` cuando el navegador entregue esa tecla a la experiencia.

@@ -1,9 +1,18 @@
 <!doctype html><html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Un mundo de convergencia</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Un mundo de convergencia</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/original.css">
-<link rel="stylesheet" href="css/experience.css">
-<script type="module" src="js/experience.js"></script>
+<link rel="stylesheet" href="css/original.css" data-desktop-style>
+<link rel="stylesheet" href="css/experience.css" data-desktop-style>
+<script>
+  if (matchMedia('(pointer: coarse) and (max-width: 1100px)').matches) {
+    document.documentElement.classList.add('mobile-loading');
+    for (const stylesheet of document.querySelectorAll('[data-desktop-style]')) {
+      stylesheet.media = 'not all';
+    }
+  }
+</script>
+<style>.mobile-loading body { visibility: hidden; background: #151316; }</style>
+<script type="module" src="js/start.js"></script>
 </head>
 <body><section id="welcome" aria-label="Bienvenida"><div class="welcome-copy"><img src="credismart.png" alt="CrediSmart"><h2>¡Bienvenidos!</h2><button id="startExperience" type="button">Iniciar experiencia&nbsp; ›</button><button id="welcome-presentation" type="button" aria-pressed="false">Modo presentación</button></div></section><section id="farewell" hidden aria-label="Despedida"><div class="welcome-copy"><img src="credismart.png" alt="CrediSmart"><h2>Ahora que nos conoces,<br>¿qué tal si <span>creamos juntos?</span></h2></div><button id="replay" type="button">Volver a vivir la experiencia</button></section><header inert>
   <h1>Un mundo de convergencia</h1>
@@ -31,5 +40,39 @@
     <button id="reset" type="button">Reiniciar</button>
   </footer>
 </main>
-<dialog id="modal" aria-labelledby="mt" aria-describedby="md"><div class="roomhead"><small>UN MUNDO DE CONVERGENCIA</small><h2 id="mt" tabindex="-1"></h2><p id="md"></p></div><div class="roomcontent" id="video"></div><div class="roomfoot"><button id="close">← Volver a la ciudad</button></div></dialog></body>
+<dialog id="modal" aria-labelledby="mt" aria-describedby="md"><div class="roomhead"><small>UN MUNDO DE CONVERGENCIA</small><h2 id="mt" tabindex="-1"></h2><p id="md"></p></div><div class="roomcontent" id="video"></div><div class="roomfoot"><button id="close">← Volver a la ciudad</button></div></dialog>
+<template id="mobile-interface">
+<section id="welcome" class="cover" aria-label="Bienvenida">
+  <div class="cover-copy"><img src="credismart.png" alt="CrediSmart"><p>PRISA Media × CrediSmart</p><h1>Un mundo de<br>convergencia</h1><p>Recorre la ciudad o elige un espacio para conocer sus contenidos.</p>
+  <button id="explore" class="primary">Explorar la ciudad <span aria-hidden="true">→</span></button><button id="browse" class="secondary">Ver espacios</button></div>
+</section>
+<main id="city" hidden>
+  <header><div><p class="eyebrow">PRISA MEDIA × CREDISMART</p><h1>Ciudad</h1></div><p id="progress" class="progress" role="status">0 de 4 visitados</p></header>
+  <div class="city-layout">
+  <section class="map-area" aria-label="Mapa de la ciudad">
+    <div id="map" tabindex="-1">
+      <div id="world"><img id="map-art" alt="" draggable="false"><div id="avatar" hidden></div></div>
+      <div id="map-status" role="status" hidden></div>
+      <canvas id="connections" aria-hidden="true"></canvas>
+      <div id="pins"></div>
+      <div class="zoom"><button id="minus" aria-label="Alejar">−</button><button id="plus" aria-label="Acercar">+</button><button id="fit" aria-label="Centrar mapa">◎</button></div>
+    </div>
+    <div class="map-actions"><p>Arrastra, pellizca o toca un edificio.</p><button id="walk" aria-pressed="false">Caminar</button></div>
+  </section>
+  <section class="directory" id="directory" tabindex="-1" aria-label="Espacios">
+    <div class="directory-head"><h2>Espacios</h2><button id="return-map">Ver mapa ↑</button></div><div id="destinations"></div>
+    <button id="finish" class="primary" hidden>Ver despedida</button>
+  </section>
+  </div>
+</main>
+<section id="room" hidden aria-labelledby="room-title">
+  <nav class="room-nav"><button id="back">← Volver al mapa</button><p id="room-progress"></p></nav>
+  <div class="hero"><p id="room-label" class="eyebrow"></p><h1 id="room-title" tabindex="-1"></h1><p id="room-description"></p></div>
+  <div id="video"></div>
+</section>
+<section id="farewell" class="cover" hidden aria-label="Despedida">
+  <div class="cover-copy"><img src="credismart.png" alt="CrediSmart"><h1>Ahora que nos conoces,<br>¿qué tal si <em>creamos juntos?</em></h1><button id="replay" class="primary">Volver a vivir la experiencia</button></div>
+</section>
+</template>
+</body>
 </html>
