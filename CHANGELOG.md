@@ -1,5 +1,9 @@
 # Historial de versiones
 
+## 0.7.1 · Prueba experimental
+
+Apertura, El reto y El insight en un recorrido continuo dentro de La convergencia en acción. Nueva composición con recursos originales, Barlow Condensed local y animaciones reversibles mediante GSAP y ScrollTrigger. Se elimina CrediSmart del caso y se conserva el retorno a la ciudad. La secuencia completa queda pendiente de aprobación creativa.
+
 ## Documentación de la base 0.7.0
 
 Se recuperó el estado de los repositorios y se registraron las restricciones del proyecto, la arquitectura, el inventario y los pendientes.

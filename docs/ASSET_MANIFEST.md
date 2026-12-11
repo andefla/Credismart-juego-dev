@@ -34,3 +34,7 @@ Todos los archivos de esta sección están bajo `assets/fichaje/`. El catálogo 
 | `audio/momento_gol.mp3` | Audio de Momento gol, 3:03. |
 
 Preserva el archivo fuente, las proporciones, los colores y el encuadre de los recursos oficiales. Los nombres genéricos de los gráficos identifican archivos; su procedencia exacta requiere confirmación editorial.
+
+## Recursos usados por la prueba experimental 0.7.1
+
+La apertura utiliza la textura `image1.webp`, el logotipo de Fichaje, la etiqueta y la ilustración de los hinchas. El reto utiliza `image10.webp`. El insight utiliza `image13.webp` y `image34.webp`. Los logotipos oficiales de Águila y PRISA Media acompañan la firma de la prueba. Se aloja localmente `tipografia/barlow-condensed-900-italic-latin.woff2` con `tipografia/OFL.txt`. El inventario de medios de la 0.7.0 se conserva para etapas autorizadas posteriores.
