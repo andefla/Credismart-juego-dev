@@ -1,0 +1,21 @@
+# Historial de versiones
+
+## Documentación de la base 0.7.0
+
+Se recuperó el estado de los repositorios y se registraron las restricciones del proyecto, la arquitectura, el inventario y los pendientes.
+
+## 0.7.0 · `8e897428`
+
+Integración funcional de Fichaje Nacional en DEV. Añade siete capítulos, tres videos, un audio y recursos gráficos dentro de la sala opcional compartida por escritorio y móvil. La integración funciona como base técnica. La dirección de arte quedó pendiente de aprobación y rediseño. Esta versión se identifica por commit.
+
+## 0.6.0 · `v0.6.0` · `cb1eb31d`
+
+Experiencia móvil aprobada según el contexto del proyecto. `6de6f790` introdujo la versión táctil y `cb1eb31d` diferenció mapa y acceso directo a espacios. Ambas vistas comparten el progreso del recorrido móvil.
+
+## 0.5.0 · `v0.5.0` · `d1380d10`
+
+Experiencia de presentación de escritorio. Añade un modo de presentación, acceso directo y transiciones, con activación manual de la despedida. El commit completo de restauración es `d1380d107d179f6adbdf1369c32f18d4939c375a`.
+
+## Producción original · `7ae28b78`
+
+La punta publicada de la versión original incorpora reproducción automática al seleccionar un video del Universo de marcas. Este commit también forma parte del historial de DEV.
