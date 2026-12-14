@@ -47,7 +47,6 @@
 }
 .arena-option-copy { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 13px; }
 .arena-option h4 { margin: 5px 0 0; font-size: clamp(17px, 1.7vw, 24px); line-height: 1.1; }
-.arena-option .arena-pending { color: #eacbd3; font-size: .85rem; }
 .arena button {
   min-height: 44px;
   border: 1px solid #e38ba780;
@@ -67,6 +66,7 @@
   gap: clamp(14px, 4vw, 50px);
   margin-top: 12px;
 }
+.arena-screen-wide { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 .arena-story { min-width: 0; }
 .arena .player-frame { display: block; container-type: normal; }
 .arena .player {
@@ -84,12 +84,13 @@
   max-height: none;
   object-fit: contain;
 }
+#video .arena-screen-wide .player video { height: auto; aspect-ratio: 16 / 9; }
 .arena-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 800px) {
   .arena-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 525px) {
-  .arena-screen { grid-template-columns: 1fr; }
+  .arena-screen, .arena-screen-wide { grid-template-columns: 1fr; }
   .arena-option button { width: 100%; text-align: left; font-size: .9rem; }
   .arena-option h4 { font-size: 18px; }
 }

@@ -3,7 +3,9 @@ const experiences = [
     capability: 'Convocatoria',
     brand: 'Radioacktiva',
     title: 'Movilizar audiencias',
-    value: 'Una convocatoria puede llevar la relación con una audiencia más allá de la programación y reunirla alrededor de una experiencia compartida.'
+    value: 'Radioacktiva presenta el alcance de su comunidad en distintos canales. Esa capacidad de convocatoria permite reunir a la audiencia alrededor de una experiencia compartida.',
+    file: 'radioacktiva',
+    wide: true
   },
   {
     capability: 'Conexión internacional',
@@ -41,12 +43,12 @@ export function mountArena(pane, mountPlayer, releaseVideos) {
       </header>
       <div class="arena-choices">${experiences.map(({capability,brand,title,file},index) => `
         <article class="arena-option">
-          ${file ? `<img src="assets/arena/${file}.webp" loading="lazy" decoding="async" alt="">` : ''}
+          <img src="assets/arena/${file}.webp" loading="lazy" decoding="async" alt="">
           <div class="arena-option-copy">
             <p class="arena-capability">${capability}</p>
             <h4>${title}</h4>
             <p>${brand}</p>
-            ${file ? `<button type="button" data-arena-video="${index}">▶ Ver experiencia<span class="arena-sr"> · ${title}</span></button>` : '<p class="arena-pending">Video pendiente</p>'}
+            <button type="button" data-arena-video="${index}">▶ Ver experiencia<span class="arena-sr"> · ${title}</span></button>
           </div>
         </article>`).join('')}</div>`;
     pane.scrollTop = 0;
@@ -61,10 +63,10 @@ export function mountArena(pane, mountPlayer, releaseVideos) {
       showGallery(Number(button.dataset.arenaBack));
     } else if ('arenaVideo' in button.dataset) {
       const index = Number(button.dataset.arenaVideo);
-      const {title,capability,brand,value,file} = experiences[index];
+      const {title,capability,brand,value,file,wide} = experiences[index];
       section.innerHTML = `<div class="arena-detail">
         <button type="button" data-arena-back="${index}">← Volver a experiencias</button>
-        <div class="arena-screen">
+        <div class="arena-screen${wide ? ' arena-screen-wide' : ''}">
           <div data-arena-player></div>
           <div class="arena-story"><p class="arena-capability">${capability}</p><h3>${title}</h3>
           <p>${brand}</p><p>${value}</p></div>

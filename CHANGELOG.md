@@ -1,6 +1,10 @@
 # Historial de versiones
 
-## 0.7.2 · Vista previa para validación creativa
+## 0.8.0 · Arena de experiencias
+
+Incorpora cuatro capacidades comerciales con piezas de Radioacktiva, LOS40, Bésame y Tropicana. La Arena selecciona y reproduce bajo demanda con el reproductor compartido y mantiene el recorrido y el progreso existentes.
+
+## 0.7.2 · Caso Fichaje Nacional
 
 La sala especial amplía el recorrido continuo a ocho momentos. Conserva la apertura, el reto y el insight de 0.7.1; mejora la lectura secundaria y retira la firma azul del insight. Añade la jugada, la ejecución territorial y tres videos manuales, el audio Momento gol con onda derivada del original, los resultados aprobados y el legado. La vista previa no reemplaza GitHub Pages de DEV.
 
