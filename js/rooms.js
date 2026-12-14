@@ -1,5 +1,3 @@
-import {mountFichaje} from './fichaje.js';
-
 export const nodes=[{x:820,y:385,t:'Centro de convergencia',d:'Una conversación nace en un estudio multimedia y se transforma en audio, video y contenidos digitales.'},{x:1100,y:470,t:'Un universo de marcas',d:'Diferentes voces. Una misma capacidad de conectar.'},{x:1130,y:720,t:'Arena de experiencias',d:'La comunicación trasciende las pantallas y se convierte en encuentros reales.'},{x:525,y:730,t:'El espacio de tu marca',d:'Todas nuestras capacidades convergen para crear oportunidades para tu marca.'},{x:440,y:475,t:'La convergencia en acción',d:'Un espacio especial para descubrir cómo una idea se transforma en resultados.'}];
 export const content=[`<div data-convergence-player></div><p>Una conversación. Múltiples formatos. Un ecosistema conectado.</p>`,`<div id="brandGallery"></div>`,`<div class="stats"><div class="tile">Eventos y encuentros</div><div class="tile">Activaciones de marca</div><div class="tile">Experiencias con audiencias</div></div><p>Galería audiovisual pendiente de selección.</p>`,`<div class="tile"><strong>CrediSmart × PRISA Media</strong><p>Tu marca, conectada con un ecosistema de posibilidades.</p></div>`];const brands=[['Caracol Radio',2],['Radioacktiva',6],['Bésame',5],['Tropicana',4],['LOS40',7]];export function showGallery(){const el=document.querySelector('#video');el.querySelectorAll('video').forEach(v=>v.pause());el.scrollTop=0;el.innerHTML='<div class="brandgrid">'+brands.map(([name,id],i)=>`<button class="brandcard" data-brand="${i}"><img src="p${id}.jpg" alt=""><span>▶ ${name}</span></button>`).join('')+'</div><button class="secondary" data-audience="0">▥ Nuestras audiencias</button>'}function showBrand(i){const [name,id]=brands[i];const el=document.querySelector('#video');el.querySelectorAll('video').forEach(v=>v.pause());el.scrollTop=0;el.innerHTML=`<div class="brandbar"><button data-gallery>← Todas las marcas</button><h3>${name}</h3></div><div data-player></div>`;
 mountPlayer(el.querySelector('[data-player]'), { src: `media${id}.mp4`, poster: `p${id}.jpg`, name, autoplay: true });
@@ -48,7 +46,7 @@ export function renderRoom(index) {
       open = false;
       unmount?.();
     };
-    loadCaseStyle().then(() => {
+    Promise.all([loadCaseStyle(), import('./fichaje.js')]).then(([, {mountFichaje}]) => {
       if (open) unmount = mountFichaje(pane);
     }).catch(() => {
       if (open) pane.textContent = 'No se pudo cargar Fichaje Nacional. Vuelve a abrir la sala para reintentar.';
