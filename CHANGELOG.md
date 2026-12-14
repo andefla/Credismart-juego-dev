@@ -1,6 +1,10 @@
 # Historial de versiones
 
-## 0.7.1 · Prueba experimental
+## 0.7.2 · Vista previa para validación creativa
+
+La sala especial amplía el recorrido continuo a ocho momentos. Conserva la apertura, el reto y el insight de 0.7.1; mejora la lectura secundaria y retira la firma azul del insight. Añade la jugada, la ejecución territorial y tres videos manuales, el audio Momento gol con onda derivada del original, los resultados aprobados y el legado. La vista previa no reemplaza GitHub Pages de DEV.
+
+## 0.7.1 · Base creativa aprobada
 
 Apertura, El reto y El insight en un recorrido continuo dentro de La convergencia en acción. Nueva composición con recursos originales, Barlow Condensed local y animaciones reversibles mediante GSAP y ScrollTrigger. Se elimina CrediSmart del caso y se conserva el retorno a la ciudad. La secuencia completa queda pendiente de aprobación creativa.
 

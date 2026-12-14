@@ -38,3 +38,8 @@ Preserva el archivo fuente, las proporciones, los colores y el encuadre de los r
 ## Recursos usados por la prueba experimental 0.7.1
 
 La apertura utiliza la textura `image1.webp`, el logotipo de Fichaje, la etiqueta y la ilustración de los hinchas. El reto utiliza `image10.webp`. El insight utiliza `image13.webp` y `image34.webp`. Los logotipos oficiales de Águila y PRISA Media acompañan la firma de la prueba. Se aloja localmente `tipografia/barlow-condensed-900-italic-latin.woff2` con `tipografia/OFL.txt`. El inventario de medios de la 0.7.0 se conserva para etapas autorizadas posteriores.
+
+
+## Recursos activos en 0.7.2
+
+Se reutilizan los tres MP4, sus portadas y el audio documentados arriba. `js/fichaje-waveform.js` contiene 96 picos normalizados derivados de `audio/momento_gol.mp3`; el archivo maestro permanece intacto. La etiqueta original conduce La gran jugada; `image15.png` acompaña la ruta, `image18.png` acompaña el audio y `image34.webp`, `image37.webp` e `image40.webp` forman el montaje de cierre. Se retira la firma azul del insight. Los logotipos originales que forman parte del key visual y la etiqueta permanecen.

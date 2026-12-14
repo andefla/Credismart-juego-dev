@@ -1,3 +1,4 @@
+import {story, mountStoryMedia} from './fichaje-story.js';
 import {assets} from './fichaje-assets.js';
 
 function art(key, className, alt = '', eager = false) {
@@ -67,16 +68,13 @@ export function mountFichaje(container) {
             </h3>
             <p>Cuando juega la Selección, juega un país entero.</p>
           </div>
-          <div class="fn-signature" aria-label="Águila, Caracol Radio y PRISA Media">
-            ${art('logo:aguila', 'fn-aguila')}
-            <span>Caracol Radio</span>
-            ${art('logo:prisa', 'fn-prisa')}
-          </div>
         </div>
       </section>
+      ${story(art)}
     </article>`;
 
   const root = container.firstElementChild;
+  const stopMedia = mountStoryMedia(root);
   container.scrollTop = 0;
 
   let disposed = false;
@@ -98,6 +96,7 @@ export function mountFichaje(container) {
     disposed = true;
     preference.removeEventListener('change', enableMotion);
     stopMotion?.();
+    stopMedia();
     container.removeAttribute('tabindex');
     container.removeAttribute('role');
     container.removeAttribute('aria-label');

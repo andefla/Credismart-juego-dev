@@ -16,4 +16,4 @@ Durante una reunión, el presentador decide el ritmo, el orden y la reproducció
 
 Después de visitar los cuatro espacios principales, el presentador puede activar la despedida. «Ahora que nos conoces, ¿qué tal si creamos juntos?» se acompaña de un único botón, «Volver a vivir la experiencia», que reinicia el recorrido.
 
-La dirección de arte de bienvenida y despedida y la experiencia móvil cuentan con aprobación según el contexto del proyecto. La integración de Fichaje en 0.7.0 constituye la base funcional. Su dirección de arte está pendiente de rediseño.
+La bienvenida, la despedida y la experiencia móvil están aprobadas. Fichaje Nacional toma como base creativa la 0.7.1 publicada en DEV. La 0.7.2 completa los ocho momentos en una rama de revisión, con publicación pendiente de validación.

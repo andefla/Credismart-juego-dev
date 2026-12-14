@@ -2,11 +2,11 @@
 
 ## Base disponible
 
-DEV 0.7.0 publica la experiencia de escritorio y móvil con la primera integración de Fichaje Nacional. Conserva `8e89742835c425944b4614139827829651f7a3b0` como referencia para comparar y restaurar. La aprobación móvil y el estado creativo del caso provienen del contexto del proyecto.
+DEV sirve el commit funcional 0.7.1 (`1eb5959`), con apertura, reto e insight aprobados como base creativa. La 0.7.0 (`8e89742`) sigue disponible en el historial como antecedente funcional.
 
-## Prueba 0.7.1 en revisión
+## 0.7.2 en validación
 
-La rama experimental implementa la apertura, El reto y El insight dentro de la sala especial. La aprobación del sistema gráfico y de movimiento precede la extensión a estrategia, ejecución, resultados y cierre comercial. La fuente de publicación de DEV sigue apuntando a la 0.7.0.
+La rama `creative-motion-072` completa los ocho momentos en el mismo recorrido. El paso siguiente es validar la vista previa antes de actualizar la rama publicada. El material disponible confirma convocatoria, presencia territorial, recolección y llamadas; quedan por documentar los requisitos exactos, las cantidades de etiquetas por participante, las fechas de inscripción, el procedimiento y los criterios de selección.
 
 ## Etapas posteriores
 

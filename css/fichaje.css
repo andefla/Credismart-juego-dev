@@ -302,13 +302,13 @@
   padding: clamp(15px, 3cqh, 35px) 12% clamp(15px, 4cqh, 42px) var(--edge);
   background: var(--blue);
   clip-path: polygon(0 0, 100% 0, 89% 100%, 0 100%);
-  font-size: clamp(13px, 1.55cqw, 20px);
+  font-size: clamp(15px, 1.65cqw, 22px);
   line-height: 1.32;
 }
 
 .fn-challenge-copy p + p {
   margin-top: .55em;
-  font-size: .77em;
+  font-size: .86em;
   line-height: 1.45;
 }
 
@@ -392,31 +392,6 @@
   font-weight: 650;
 }
 
-.fn-signature {
-  position: absolute;
-  right: var(--edge);
-  bottom: 4%;
-  z-index: 4;
-  display: flex;
-  gap: clamp(9px, 1.6cqw, 23px);
-  align-items: center;
-  padding: 5px 13px;
-  color: var(--white);
-  background: var(--blue);
-  font-size: clamp(9px, 1cqw, 14px);
-  font-weight: 720;
-}
-
-.fn-signature .fn-aguila {
-  width: clamp(48px, 7cqw, 100px);
-  height: auto;
-}
-
-.fn-signature .fn-prisa {
-  width: clamp(58px, 8.4cqw, 122px);
-  height: auto;
-}
-
 @container (max-width: 650px) {
   .fn {
     --stage: max(545px, 100cqh);
@@ -491,7 +466,6 @@
   }
 
   .fn-insight h3 { font-size: clamp(29px, 8.5cqw, 49px); }
-  .fn-signature { right: var(--edge); bottom: 3%; }
 }
 
 @container (max-width: 375px) {
@@ -547,4 +521,219 @@
   #room[data-zone="4"] #video {
     grid-column: 1 / -1;
   }
+}
+
+.fn-motion .fn-continuation { min-height: 0; }
+
+.fn-continuation {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(28px, 7cqw, 104px) var(--edge);
+  display: grid;
+  gap: clamp(20px, 4cqw, 58px);
+  font-size: clamp(15px, 1.6cqw, 23px);
+}
+
+.fn-continuation .fn-kicker {
+  position: static;
+  color: inherit;
+  margin-bottom: .8rem;
+}
+
+.fn-story-head { position: relative; z-index: 1; }
+
+.fn .fn-continuation h3 {
+  font-family: var(--type);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: clamp(45px, 9cqw, 152px);
+  line-height: .83;
+  letter-spacing: -.018em;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+.fn-continuation h4 {
+  margin: 0 0 .3em;
+  font: italic 900 clamp(28px, 4.3cqw, 62px)/.93 var(--type);
+  text-transform: uppercase;
+}
+
+.fn-continuation .fn-story-head > p:not(.fn-kicker) { max-width: 53ch; margin-top: 1rem; }
+
+.fn-play, .fn-legacy {
+  color: var(--blue);
+  background: var(--yellow) url('../assets/fichaje/graficos/image1.webp') center / cover;
+}
+
+.fn-insight .fn-stage { background-color: var(--yellow); }
+
+.fn-play-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.fn-play-art {
+  padding: clamp(18px, 5cqw, 72px);
+  background: var(--blue);
+  clip-path: polygon(0 13%, 100% 0, 88% 88%, 0 100%);
+}
+
+.fn-play-art img { width: 100%; max-height: 540px; object-fit: contain; }
+
+.fn-steps { margin: 0; padding: 0 0 0 1.5em; }
+.fn-steps li { border-bottom: 1px solid #001d6659; padding: 13px 0; }
+.fn-steps li::marker { font-weight: 800; }
+
+.fn .fn-statement {
+  font: italic 900 clamp(28px, 5cqw, 76px)/.96 var(--type);
+  max-width: 27ch;
+  text-transform: uppercase;
+}
+
+.fn-field {
+  color: var(--white);
+  background: linear-gradient(148deg, var(--blue) 56%, #123786 56%, #123786 72%, var(--blue) 72%);
+}
+
+.fn-field .fn-kicker, .fn-field h4, .fn-goal .fn-kicker { color: var(--yellow); }
+
+.fn-clip {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 5cqw, 64px);
+  margin: 0;
+}
+
+.fn-clip:nth-of-type(3) .fn-video-frame { grid-column: 2; grid-row: 1; }
+.fn-clip:nth-of-type(3) figcaption { grid-column: 1; grid-row: 1; }
+
+.fn-video-frame {
+  display: grid;
+  position: relative;
+  justify-self: center;
+  width: min(100%, 275px, 37svh);
+  aspect-ratio: 9 / 16;
+  background: #050819;
+}
+
+.fn-video-frame > img, #video .fn-video-frame > video {
+  grid-area: 1/1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  margin: 0;
+  border-radius: 0;
+}
+
+.fn button, .fn input { accent-color: var(--yellow); }
+
+.fn-video-frame button, .fn-audio-controls button {
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: var(--blue);
+  font: inherit;
+  font-weight: 750;
+}
+
+.fn-video-frame button { grid-area: 1/1; place-self: center; z-index: 1; }
+.fn-video-frame button[hidden] { display: none; }
+.fn-video-status { grid-column: 1; grid-row: 2; }
+.fn button:focus-visible, .fn input:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.fn-route {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--edge);
+  padding: clamp(14px, 4cqw, 48px) 0;
+  border-block: 1px solid #ffffff55;
+}
+
+.fn-route img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  justify-self: center;
+}
+
+.fn-route dl, .fn-route dd { margin: 0; }
+.fn-route dl > div { display: grid; grid-template-columns: minmax(88px, .65fr) 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid #ffffff40; }
+.fn-route dt { font-weight: 750; color: var(--yellow); }
+
+.fn-goal { background: #0b183c; }
+.fn-goal-layout { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: var(--edge); align-items: center; }
+.fn-goal-photo { width: 100%; max-height: 370px; object-fit: contain; }
+.fn-audio { --played: 0%; min-width: 0; border-block: 1px solid #ffffff50; padding: 14px 0; }
+
+.fn-wave {
+  display: grid;
+  grid-template-columns: repeat(96, minmax(0, 1fr));
+  gap: 1px;
+  align-items: center;
+  height: clamp(52px, 14cqw, 150px);
+  background: linear-gradient(90deg, var(--yellow) var(--played), #6681be var(--played));
+}
+
+.fn-wave i {
+  height: 100%;
+  background: #0b183c;
+  clip-path: polygon(0 0,100% 0,100% calc(50% - var(--amplitude) * 50%),0 calc(50% - var(--amplitude) * 50%),0 calc(50% + var(--amplitude) * 50%),100% calc(50% + var(--amplitude) * 50%),100% 100%,0 100%);
+}
+
+.fn-seek { display: grid; font-size: .8em; }
+.fn-audio input { min-width: 0; min-height: 44px; margin: 0; }
+.fn-audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.fn-audio-controls label { display: flex; align-items: center; gap: 8px; font-size: .8em; }
+.fn-audio-controls label input { width: min(100px, 24cqw); }
+.fn-audio-time { font-variant-numeric: tabular-nums; }
+.fn-audio [role="status"]:not(:empty) { margin-top: 8px; }
+
+.fn-scoreboard { background: var(--yellow) url('../assets/fichaje/graficos/image1.webp') center / cover; color: var(--blue); }
+.fn-scores { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 clamp(8px, 4cqw, 54px); margin: 0; }
+.fn-scores div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-top: 1px solid #001d6660;
+}
+.fn-scores div:nth-child(-n+2) { background: var(--blue); color: white; border: 0; padding-inline: clamp(10px, 3cqw, 32px); }
+.fn-scores dd { margin: 0; font: italic 900 clamp(28px, 7cqw, 103px)/1 var(--type); font-variant-numeric: tabular-nums; }
+.fn-scores div:nth-child(-n+2) dd { font-size: clamp(42px, 13cqw, 172px); color: var(--yellow); }
+
+.fn-legacy-collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.35fr .65fr;
+  grid-template-rows: repeat(2,minmax(85px,1fr));
+  gap: 4px;
+  min-height: clamp(180px, 48cqw, 480px);
+  background: var(--blue);
+  clip-path: polygon(0 11%, 100% 0, 100% 86%, 0 100%);
+}
+
+.fn-legacy-collage img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.fn-legacy-main { grid-row: span 2; }
+.fn-legacy-cut, .fn-legacy-last { grid-column: 2; }
+
+@container (max-width: 580px) {
+  .fn .fn-continuation h3 { font-size: clamp(39px, 11cqw, 63px); }
+  .fn-play-layout, .fn-goal-layout { grid-template-columns: minmax(0,1fr); gap: 15px; }
+  .fn-play-art img { max-height: 210px; }
+  .fn-goal-photo { max-height: 205px; }
+  .fn-clip, .fn-route { grid-template-columns: minmax(0,1fr); }
+  .fn-clip:nth-of-type(3) .fn-video-frame, .fn-clip:nth-of-type(3) figcaption { grid-area: auto; }
+  .fn-video-frame { width: min(100%, 205px, 40svh); }
+  .fn-route img { max-height: 215px; }
 }
