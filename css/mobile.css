@@ -208,9 +208,8 @@ header h1 {
   width: 120px;
   height: 240px;
   background: url(../assets/city/sprites.webp) 0 0;
-  transform: translate(-50%, calc(-96% + 7px)) scale(.65);
-  transform-origin: 50% 96%;
-  filter: drop-shadow(0 2px 2px #21141990);
+  transform: translate(-50%, calc(var(--ground-offset) - var(--sole-row))) scale(.65);
+  transform-origin: 50% var(--sole-row);
 }
 
 .zoom {

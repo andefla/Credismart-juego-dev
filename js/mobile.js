@@ -1,3 +1,5 @@
+import {soleRows, groundOffset} from './avatar-ground.js';
+
 export async function mountMobile() {
   const template = document.querySelector('#mobile-interface');
   document.body.replaceChildren(template.content.cloneNode(true));
@@ -7,6 +9,8 @@ export async function mountMobile() {
   const map = get('map');
   const world = get('world');
   const avatar = get('avatar');
+  avatar.style.setProperty('--ground-offset', `${groundOffset}px`);
+  avatar.style.setProperty('--sole-row', `${soleRows[0]}px`);
   const mapArt = get('map-art');
   const mapStatus = get('map-status');
   const paths = get('connections');
@@ -225,6 +229,7 @@ export async function mountMobile() {
     const dx = x-position.x,dy = y-position.y;
     const row = Math.abs(dx)>Math.abs(dy) ? dx>0 ? 1 : 3 : dy>0 ? 2 : 0;
     avatar.style.backgroundPosition = `0 -${row*240}px`;
+    avatar.style.setProperty('--sole-row', `${soleRows[row]}px`);
     placeAvatar(x,y);
     if (!motion.matches) {
       const duration = clamp(Math.hypot(dx,dy)*3,140,1550);

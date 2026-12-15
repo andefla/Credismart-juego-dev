@@ -1,4 +1,5 @@
 import {nodes} from './rooms.js';
+import {soleRows, groundOffset} from './avatar-ground.js';
 
 const limits = {left: 400, right: 1250, top: 360, bottom: 850};
 const center = {x: 830, y: 550};
@@ -236,19 +237,10 @@ export class City {
   avatar(moved) {
     const ctx = this.ctx;
     const {x, y} = this.position;
-    const groundY = y + 7;
-    ctx.save();
-    ctx.translate(x, groundY);
-    ctx.scale(18, 6);
-    const shadow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-    shadow.addColorStop(0, '#25171db0');
-    shadow.addColorStop(1, '#25171d00');
-    ctx.fillStyle = shadow;
-    ctx.fillRect(-1, -1, 2, 2);
-    ctx.restore();
-
+    const row = rows[this.direction];
     const frame = moved && !this.motion.matches ? Math.floor(this.frame) % 4 : 0;
-    ctx.drawImage(this.sprites, frame * 120, rows[this.direction] * 240, 120, 240, x - 30, groundY - 115, 60, 120);
+    const spriteTop = y + groundOffset - soleRows[row] / 2;
+    ctx.drawImage(this.sprites, frame * 120, row * 240, 120, 240, x - 30, spriteTop, 60, 120);
   }
 
   draw(time) {
