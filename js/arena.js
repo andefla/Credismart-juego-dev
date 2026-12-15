@@ -27,6 +27,13 @@ const experiences = [
     title: 'Una noche con la Tropa Roja',
     value: 'La presencia en calle conecta con las personas en sus propios espacios y acompaña las tradiciones de sus comunidades.',
     file: 'tropicana'
+  },
+  {
+    capability: 'Diálogo y comunidad',
+    brand: 'Bésame · Caracol Radio',
+    title: 'Reunir audiencias alrededor de ideas',
+    value: 'El foro de emprendimiento de Bésame y Caracol Radio muestra cómo PRISA Media lleva la conversación a un encuentro presencial. Un formato que reúne voces, historias y público alrededor de temas que importan a su comunidad.',
+    file: 'foro-besame'
   }
 ];
 

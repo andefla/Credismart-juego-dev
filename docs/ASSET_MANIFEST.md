@@ -43,3 +43,7 @@ La apertura utiliza la textura `image1.webp`, el logotipo de Fichaje, la etiquet
 ## Recursos activos en 0.7.2
 
 Se reutilizan los tres MP4, sus portadas y el audio documentados arriba. `js/fichaje-waveform.js` contiene 96 picos normalizados derivados de `audio/momento_gol.mp3`; el archivo maestro permanece intacto. La etiqueta original conduce La gran jugada; `image15.png` acompaña la ruta, `image18.png` acompaña el audio y `image34.webp`, `image37.webp` e `image40.webp` forman el montaje de cierre. Se retira la firma azul del insight. Los logotipos originales que forman parte del key visual y la etiqueta permanecen.
+
+## Arena 0.8.1
+
+`assets/arena/foro-besame.mp4` contiene el foro de emprendimiento de Bésame y Caracol Radio en formato vertical 720 × 1280. `assets/arena/foro-besame.webp` es un fotograma del mismo video y funciona como miniatura y portada del reproductor. El archivo de video se solicita al elegir la quinta experiencia.

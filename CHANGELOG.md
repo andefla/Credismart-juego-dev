@@ -1,5 +1,9 @@
 # Historial de versiones
 
+## 0.8.1 · Foro de emprendimiento
+
+Añade el foro de Bésame y Caracol Radio como quinta experiencia de Arena. Su miniatura procede del video y el reproductor compartido conserva el formato vertical original. El selector ajusta la distribución en escritorio y móvil.
+
 ## 0.8.0 · Arena de experiencias
 
 Incorpora cuatro capacidades comerciales con piezas de Radioacktiva, LOS40, Bésame y Tropicana. La Arena selecciona y reproduce bajo demanda con el reproductor compartido y mantiene el recorrido y el progreso existentes.
