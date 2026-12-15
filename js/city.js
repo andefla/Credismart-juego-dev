@@ -236,8 +236,9 @@ export class City {
   avatar(moved) {
     const ctx = this.ctx;
     const {x, y} = this.position;
+    const groundY = y + 7;
     ctx.save();
-    ctx.translate(x, y);
+    ctx.translate(x, groundY);
     ctx.scale(18, 6);
     const shadow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
     shadow.addColorStop(0, '#25171db0');
@@ -247,7 +248,7 @@ export class City {
     ctx.restore();
 
     const frame = moved && !this.motion.matches ? Math.floor(this.frame) % 4 : 0;
-    ctx.drawImage(this.sprites, frame * 120, rows[this.direction] * 240, 120, 240, x - 30, y - 115, 60, 120);
+    ctx.drawImage(this.sprites, frame * 120, rows[this.direction] * 240, 120, 240, x - 30, groundY - 115, 60, 120);
   }
 
   draw(time) {
