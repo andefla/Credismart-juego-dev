@@ -1,10 +1,10 @@
 // Las rutas se resuelven desde este módulo. Un recorte puede compartir el
 // encuadre de la fotografía o usar su propia posición mediante CSS.
 const art = {
-  enero: {photo: null, cutout: null, label: 'Compra o estreno de un celular'},
-  carnaval: {photo: null, cutout: null, label: 'Carnaval de Barranquilla'},
-  casa: {photo: null, cutout: null, label: 'Casa PRISA durante el Carnaval'},
-  marzo: {photo: null, cutout: null, label: 'Conferencista en el foro para mujeres'}
+  enero: {photo: '../assets/brand-q1/compra.webp', cutout: null, label: 'Una mujer revisa un celular en una tienda'},
+  carnaval: {photo: '../assets/brand-q1/barranquilla.webp', cutout: null, label: 'Un bailarín con traje multicolor en el Carnaval de Barranquilla'},
+  casa: {photo: '../assets/brand-q1/casa.webp', cutout: null, label: 'Invitados conversan durante una grabación en Casa PRISA'},
+  marzo: {photo: '../assets/brand-q1/foro.webp', cutout: null, label: 'Participantes del foro posan frente al público en el auditorio'}
 };
 
 function imageLayer(source, name, alt) {
