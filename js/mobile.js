@@ -298,7 +298,9 @@ export async function mountMobile() {
     get('city').hidden = true;
     const room = get('room');
     room.dataset.zone = index;
-    const background = index === 4 ? new URL('../room4.jpg', import.meta.url) : `room${index}.jpg`;
+    const background = index === 3 || index === 4
+      ? new URL(`../room${index}.jpg`, import.meta.url)
+      : `room${index}.jpg`;
     room.style.setProperty('--image', `url("${background}")`);
     get('back').textContent = view === 'map' ? '← Volver al mapa' : '← Volver a espacios';
     get('room-label').textContent = index === 4 ? 'ESPACIO ESPECIAL' : 'UN MUNDO DE CONVERGENCIA';

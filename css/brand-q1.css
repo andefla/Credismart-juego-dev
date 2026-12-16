@@ -1,0 +1,175 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fichaje/tipografia/barlow-condensed-900-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+}
+
+#modal[data-zone="3"] #video {
+  width: min(1420px, calc(100% - clamp(30px, 9vw, 150px)));
+  margin-inline: auto;
+  padding: 0;
+}
+
+#room[data-zone="3"]:not([hidden]) {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: 100dvh;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+#room[data-zone="3"] .hero { min-height: 0; padding: 8px 10px 10px; margin-bottom: 8px; }
+#room[data-zone="3"] .hero h1 { font-size: clamp(20px, 5vw, 32px); }
+#room[data-zone="3"] .hero > p:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#room[data-zone="3"] #video { min-height: 0; padding: 0; overflow-y: auto; }
+
+#video:has(> .q1) { container-type: size; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #e32441 #171315; }
+#video:has(> .q1):focus-visible { outline: 2px solid #f9a2ae; outline-offset: 2px; }
+
+.q1 {
+  --red: #d91e3d;
+  --deep: #830e27;
+  --black: #191517;
+  --paper: #f5eeeb;
+  --type: "Barlow Condensed", Impact, "Arial Narrow", sans-serif;
+  --edge: clamp(17px, 5cqw, 72px);
+  background: var(--black);
+  color: #fff8f5;
+  overflow: clip;
+  line-height: 1.4;
+}
+
+.q1 :where(h3, h4, h5, p) { margin: 0; }
+.q1-opening, .q1-close { position: relative; isolation: isolate; padding: clamp(32px, 6cqw, 94px) var(--edge); }
+.q1-opening {
+  min-height: min(88cqh, 660px);
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  overflow: clip;
+  background: var(--red);
+}
+.q1-opening::after {
+  content: "";
+  position: absolute;
+  inset: 8% 7% 8% 55%;
+  border: 1px solid #fff5;
+  transform: skew(-10deg);
+  z-index: -1;
+}
+
+.q1-opening h3 { display: grid; gap: .08em; }
+.q1-opening h3 span {
+  letter-spacing: .11em;
+  font-size: clamp(15px, 2.1cqw, 30px);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.q1-opening strong {
+  display: block;
+  font: italic 900 clamp(150px, 32cqw, 470px)/.76 var(--type);
+  letter-spacing: -.044em;
+  transform-origin: left center;
+}
+.q1-opening p, .q1-close p {
+  margin-top: clamp(22px, 4cqw, 46px);
+  font-size: clamp(17px, 2.4cqw, 32px);
+  font-weight: 650;
+}
+
+.q1-stage {
+  position: relative;
+  min-height: clamp(245px, 46cqw, 590px);
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  overflow: clip;
+  padding: var(--edge);
+  background: #21191c;
+}
+.q1-stage[data-art="carnaval"] { background: #361624; }
+.q1-stage[data-art="casa"] { background: #1e181c; }
+.q1-stage[data-art="marzo"] { background: #281e20; }
+.q1-stage::after {
+  content: "";
+  position: absolute;
+  inset: 8% var(--edge);
+  z-index: -1;
+  pointer-events: none;
+  border-bottom: 1px solid #fff4;
+}
+.q1-image, .q1-cutout { position: absolute; inset: 0; }
+.q1-image { overflow: hidden; z-index: -2; }
+.q1-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--deep);
+  clip-path: polygon(58% 0,100% 0,100% 100%,25% 100%);
+}
+.q1-stage[data-art="carnaval"] .q1-image::before { background: #751536; clip-path: polygon(38% 0,100% 0,100% 100%,73% 100%); }
+.q1-stage[data-art="casa"] .q1-image::before { background: #63192a; clip-path: polygon(0 0,75% 0,47% 100%,0 100%); }
+.q1-stage[data-art="marzo"] .q1-image::before { background: #66172b; clip-path: polygon(68% 0,100% 0,100% 100%,39% 100%); }
+.q1-photo, .q1-cutout { width: 100%; height: 100%; object-fit: cover; }
+.q1-photo { position: relative; display: block; object-position: var(--photo-position, center); }
+.q1-cutout { pointer-events: none; object-position: var(--cutout-position, center); z-index: 2; }
+.q1-pending {
+  position: absolute;
+  top: 12%;
+  inset-inline-end: var(--edge);
+  text-align: right;
+  max-width: 45%;
+  padding: .5em .7em;
+  font-size: clamp(11px, 1.15cqw, 15px);
+  font-weight: 700;
+  background: #1e151be8;
+  border-inline-end: 2px solid #ff827f;
+  color: #fff2ed;
+}
+.q1-pending span { display: block; font-weight: 500; color: #f2bac5; }
+
+.q1 .q1-month {
+  position: relative;
+  margin: 0;
+  color: #fff9f6;
+  font: italic 900 clamp(72px, 20.5cqw, 278px)/.75 var(--type);
+  text-transform: uppercase;
+  letter-spacing: -.045em;
+  text-shadow: 0 2px 16px #1a0d1370;
+  transform-origin: left bottom;
+}
+.q1-stage[data-art="carnaval"] .q1-month { font-size: clamp(61px, 17.5cqw, 238px); }
+.q1-casa .q1-stage { min-height: clamp(210px, 33cqw, 450px); }
+.q1-casa .q1-month { font-size: clamp(52px, 15.4cqw, 188px); }
+.q1-copy {
+  display: grid;
+  grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: clamp(12px, 3cqw, 40px);
+  padding: clamp(22px, 4cqw, 46px) var(--edge);
+  background: var(--paper);
+  color: #22171b;
+}
+.q1-copy :is(h4, h5) { font-size: clamp(20px, 3cqw, 36px); line-height: 1.13; margin-bottom: .35em; font-weight: 780; }
+.q1-copy p:not(.q1-verb) { max-width: 59ch; font-size: clamp(14px, 1.65cqw, 21px); }
+.q1 .q1-verb { font: italic 900 clamp(37px, 7.6cqw, 100px)/.82 var(--type); color: #a31332; text-transform: uppercase; }
+.q1-casa .q1-copy { background: #2e1c24; color: #fff6f0; }
+.q1-casa .q1-verb { color: #ff96a9; }
+.q1-capacity { display: flex; align-items: center; gap: clamp(10px, 3cqw, 30px); margin: 10px 0 13px; }
+.q1-capacity strong { color: #ab1432; font: italic 900 clamp(65px, 13cqw, 146px)/.85 var(--type); transform-origin: left center; }
+.q1-capacity p { max-width: 23ch; }
+.q1-close { background: var(--deep); min-height: min(85cqh, 610px); display: grid; align-content: center; }
+.q1-close h3 { font: italic 900 clamp(61px, 13.5cqw, 163px)/.81 var(--type); text-transform: uppercase; }
+.q1-close h3 span { display: block; }
+.q1-close h3 span:nth-child(2) { color: #ffc1ce; }
+
+@container (max-width: 625px) {
+  .q1-copy { grid-template-columns: 1fr; }
+  .q1-opening strong { font-size: clamp(120px, 35cqw, 225px); }
+  .q1-opening { min-height: min(78cqh, 450px); }
+  .q1-opening::after { inset-inline-start: 50%; }
+  .q1 .q1-month { font-size: clamp(58px, 22cqw, 124px); }
+  .q1-stage[data-art="carnaval"] .q1-month { font-size: clamp(53px, 20cqw, 118px); }
+  .q1-casa .q1-month { font-size: clamp(50px, 17.2cqw, 104px); }
+  .q1-pending { max-width: 56%; }
+}
